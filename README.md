@@ -1,30 +1,38 @@
-# 🏢 Office Management System – Cisco Packet Tracer
+<div align="center">
 
-### Enterprise Network Design & Router CLI Configuration
+# 🏢 Multi-Office Network — Cisco Packet Tracer
 
-## 📌 Project Overview
+### Enterprise network design with dynamic routing (RIP v2), static IP planning and router CLI configuration
 
-The **Office Management System** is an enterprise-level network simulation developed using **Cisco Packet Tracer**. The project demonstrates the design and implementation of a multi-office network in which different departments, servers, printers, IP phones, and security systems are interconnected through routers and switches.
+![Cisco Packet Tracer](https://img.shields.io/badge/Cisco-Packet_Tracer-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
+![RIP v2](https://img.shields.io/badge/Routing-RIP_v2-125C40?style=for-the-badge)
+![IPv4](https://img.shields.io/badge/IPv4-Subnetting-C9962C?style=for-the-badge)
 
-The main objective is to establish reliable communication between all departments using proper IP addressing, router configuration, and dynamic routing with RIP Version 2 (RIPv2).
+![Multi-office network preview](assets/preview.gif)
 
-This project also includes router CLI configurations, network topology, device connectivity, and practical network testing.
+▶️ **[Watch the preview video](assets/preview.mp4)**
 
-## 🎯 Project Objectives
+</div>
 
-- Design a complete multi-office enterprise network.
-- Connect multiple departments through routers and switches.
-- Implement static IP addressing for network devices.
-- Configure routers using Cisco CLI commands.
-- Implement RIP Version 2 for dynamic routing.
-- Establish communication between different network subnets.
-- Configure network printers, servers, and IP phones.
-- Test network connectivity using ping commands.
-- Simulate a realistic office networking environment.
+---
+
+## 📌 About the Project
+
+This project simulates a complete **multi-office enterprise network** in Cisco Packet Tracer. Three offices, a Reception Area, a dedicated **Security Area** and a **Server Room** are interconnected through routers and switches, with PCs, IP phones, network printers and servers working across different subnets.
+
+Devices use **static IP addressing**, and the routers share routes automatically using **RIP Version 2 (RIPv2)**, so every department can communicate with every other department without manual route entries.
+
+## ✨ What Is Inside
+
+- **6 network areas** — Reception, Office 1, Office 2, Office 3, Security Area and Server Room
+- **4 routers** (Router3–Router6) configured through the Cisco IOS CLI
+- **6 switches** connecting department devices
+- **PCs, IP phones, printers and servers** distributed across the offices
+- **Cisco ASA 5505 firewall** protecting the Security Area
+- **RIP v2 dynamic routing** between all routers
+- **Ping (ICMP) testing** verifying end-to-end connectivity
 
 ## 🗺️ Network Architecture
-
-The network consists of six major areas:
 
 | Area | Network Address | Connected Router |
 |---|---|---|
@@ -35,32 +43,13 @@ The network consists of six major areas:
 | Security Area | 197.168.10.0/24 | Router6 |
 | Server Room | 192.168.10.0/24 | Router4 |
 
-### Network Components
+![Complete network topology](assets/screenshots/01-network-topology.png)
 
-- **Routers:** Router3, Router4, Router5, and Router6.
-- **Switches:** Six switches for connecting devices in different areas.
-- **PCs:** Desktop computers distributed across departments.
-- **Servers:** Three servers located in the Server Room.
-- **Printers:** Network printers for office operations.
-- **IP Phones:** Voice communication devices.
-- **Firewall:** Cisco ASA 5505 for the security area.
+*Complete multi-office topology: offices, Security Area, Server Room and the router backbone.*
 
-## ⚙️ Technologies & Protocols
+## 🌐 IP Addressing Plan
 
-| Technology | Purpose |
-|---|---|
-| Cisco Packet Tracer | Network design and simulation |
-| Cisco IOS CLI | Router configuration |
-| IPv4 Addressing | Device identification and communication |
-| Subnetting | Network segmentation |
-| RIP Version 2 | Dynamic routing |
-| Ping | Connectivity testing |
-| Ethernet | Wired network communication |
-| Cisco ASA 5505 | Network security and firewall |
-
-## 🌐 IP Addressing
-
-The project uses static IP addressing to provide devices with consistent network configurations.
+Static IPs with subnet mask **255.255.255.0** throughout:
 
 | Department | Device | IP Address | Default Gateway |
 |---|---|---|---|
@@ -71,112 +60,78 @@ The project uses static IP addressing to provide devices with consistent network
 | Security Area | PC | 197.168.10.13 | 197.168.10.1 |
 | Reception | Printer | 194.168.10.50 | 194.168.10.1 |
 
-**Subnet Mask:** 255.255.255.0
+## 🔄 Dynamic Routing — RIP Version 2
 
-## 🔄 Dynamic Routing – RIP Version 2
+Each router runs RIP v2 with `no auto-summary`, advertising its connected networks so routes are learned automatically:
 
-RIP Version 2 is implemented to enable automatic route sharing between the connected routers.
-
-It allows routers to exchange routing information and discover remote networks without manually configuring every remote route.
-
-**Key Features:**
-- Automatic route sharing.
-- Communication between multiple subnets.
-- Simplified routing management.
-- Support for subnet masks through classless routing.
-- Easier network maintenance and expansion.
-
-## 🖥️ Router CLI Configuration
-
-All four routers (Router3, Router4, Router5, and Router6) are configured using Cisco IOS Command Line Interface (CLI).
-
-The repository includes the router configuration commands and their respective network settings.
-
-### Router Configuration Details
-
-| Router | Connected Networks |
+| Router | Advertised Networks |
 |---|---|
 | Router3 | 14.12.10.0 |
 | Router4 | 192.168.10.0, 193.168.10.0, 11.12.11.0 |
 | Router5 | 194.168.10.0, 195.168.10.0, 11.12.11.0, 13.12.10.0 |
 | Router6 | 196.168.10.0, 197.168.10.0, 13.12.10.0, 14.12.10.0 |
 
-The detailed CLI configurations are provided in the repository.
+![Router RIP configurations](assets/screenshots/02-router-configurations.png)
 
-## 🧪 Network Testing & Verification
+*RIP v2 CLI configuration of Router3, Router4 and Router5.*
 
-After completing the network configuration, connectivity tests were performed to verify communication between different devices and departments.
+![Router6 RIP configuration](assets/screenshots/03-router6-rip-config.png)
 
-**Testing includes:**
+*Router6 connects Office 3 and the Security Area, linked to Router5 and Router3.*
 
-- Ping tests between different office PCs.
-- Communication between PCs and servers.
-- Printer connectivity verification.
-- Inter-network communication through routers.
-- Verification of dynamic routing.
-- IP phone functionality testing.
+## 🧪 Testing and Results
 
-### Results
+Connectivity was verified with ICMP ping tests between PCs, printers and servers across different subnets. All tests returned **Successful**, confirming that dynamic routing works end to end and IP phones function where configured.
 
-The network simulation successfully demonstrated communication between the connected office departments. Ping tests confirmed connectivity between PCs, printers, and servers, while RIP v2 enabled dynamic routing across the network.
+![Ping testing results](assets/screenshots/04-ping-testing-results.png)
 
-## 📁 Project Contents
+*Successful ICMP results between devices in different offices.*
 
-This GitHub repository contains the project resources, including:
+## 🛠️ Tools and Technologies
 
-- Cisco Packet Tracer project file (`.pkt`).
-- Complete network topology.
-- Router CLI configurations.
-- IP addressing details.
-- RIP v2 routing configurations.
-- Network implementation and testing information.
-- Project documentation and supporting materials.
+| Tool / Technology | Purpose |
+|---|---|
+| Cisco Packet Tracer | Network design and simulation |
+| Cisco IOS CLI | Router configuration |
+| IPv4 + Subnetting | Addressing and network segmentation |
+| RIP Version 2 | Dynamic routing |
+| Cisco ASA 5505 | Firewall for the Security Area |
+| Ping (ICMP) | Connectivity testing |
 
-## 🚀 How to Use
+## 📁 Files Included
 
-1. Download or clone this repository.
-2. Install Cisco Packet Tracer.
-3. Open the provided `.pkt` project file.
-4. Explore the complete network topology.
-5. Open individual routers to review their CLI configurations.
-6. Examine the IP addressing and routing settings.
-7. Use ping commands to test connectivity between network devices.
+| File | Description |
+|---|---|
+| `MUDASSIRPROJECT .pkt` | Complete Packet Tracer topology — open this first |
+| `CN PROJECT.pptx` | Project presentation with design, configuration and testing |
+| `router 4.txt` | Router4 RIP configuration commands |
+| `router 5.txt` | Router5 RIP configuration commands |
+| `router 6.txt` | Router6 RIP configuration commands |
+| `assets/` | Preview GIF/video and screenshots used in this README |
 
-## 📚 Learning Outcomes
+## 🚀 How to Open and Run
 
-Through this project, we gained practical experience in:
+1. Install **Cisco Packet Tracer**.
+2. Clone or download this repository.
+3. Open `MUDASSIRPROJECT .pkt` in Packet Tracer.
+4. Click any router and open the **CLI** tab to review its configuration.
+5. Select a PC, open **Command Prompt**, and `ping` a device in another office to test connectivity.
+6. Use **Simulation mode** to watch packets travel between departments.
 
-- Enterprise network design.
-- Cisco Packet Tracer simulation.
-- Router and switch configuration.
-- Cisco IOS CLI commands.
-- IPv4 addressing and subnetting.
-- Dynamic routing using RIP v2.
-- Network troubleshooting.
-- Network connectivity testing.
+## 📚 What I Learned
+
+Enterprise network design, IPv4 subnetting, Cisco IOS CLI, dynamic routing with RIP v2, firewall placement, and systematic connectivity testing and troubleshooting.
 
 ## 🔮 Future Improvements
 
-The network can be further enhanced by implementing:
-
-- VLANs for better departmental segmentation.
-- Access Control Lists (ACLs) for traffic filtering.
-- DHCP for automatic IP address allocation.
-- Enhanced firewall security policies.
-- Additional offices and network devices.
-- Improved network monitoring and management.
-
-## 🏁 Conclusion
-
-The Office Management System project demonstrates the practical implementation of an interconnected enterprise network using Cisco Packet Tracer. By combining routers, switches, end devices, static IP addressing, and RIP Version 2, we successfully simulated communication across multiple office departments.
-
-This project provides hands-on experience with networking concepts, Cisco CLI configuration, dynamic routing, and network troubleshooting.
+VLANs for departmental segmentation, ACLs for traffic filtering, DHCP for automatic IP allocation, and stronger firewall policies.
 
 ---
 
-**Project Type:** Computer Networking  
-**Platform:** Cisco Packet Tracer  
-**Routing Protocol:** RIP Version 2  
-**Network Type:** Multi-Office Enterprise Network
+<div align="center">
 
-**⭐ If you find this project useful, consider giving this repository a star!**
+**Author:** Mudassir Ghazi · [@marwat-12](https://github.com/marwat-12)
+
+⭐ *If you find this project useful, consider giving it a star!*
+
+</div>
